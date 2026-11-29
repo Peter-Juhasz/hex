@@ -15,6 +15,10 @@
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.*" />
   </ItemGroup>
   <ItemGroup>
+    <!-- PeterJuhasz.Extensions brings System.Color, which is ambiguous with Windows.UI.Color. -->
+    <Using Include="Windows.UI.Color" Alias="Color" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\HexEditor.Core\HexEditor.Core.csproj" />
     <ProjectReference Include="..\HexEditor.Formats\HexEditor.Formats.csproj" />
   </ItemGroup>
