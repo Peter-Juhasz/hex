@@ -1,8 +1,8 @@
-﻿name: Windows
+name: Windows
 
 env:
   PROJECT_NAME: 'HexEditor.Windows'
-  DOTNET_VERSION: '10'
+  DOTNET_VERSION: '11'
   BUILD_CONFIGURATION: 'Release'
 
 on:
@@ -67,11 +67,11 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: ${{ matrix.rid }}
-        path: ./src/${{ env.PROJECT_NAME }}/bin/${{ env.BUILD_CONFIGURATION }}/net${{ env.DOTNET_VERSION }}.0/${{ matrix.rid }}/publish/
+        path: ./src/${{ env.PROJECT_NAME }}/bin/${{ env.BUILD_CONFIGURATION }}/net${{ env.DOTNET_VERSION }}.0-windows10.0.26100.0/${{ matrix.rid }}/publish/
         if-no-files-found: error
         include-hidden-files: true
     - name: Attest
       uses: actions/attest-build-provenance@v3
       with:
         subject-path: |
-          ./src/${{ env.PROJECT_NAME }}/bin/${{ env.BUILD_CONFIGURATION }}/net${{ env.DOTNET_VERSION }}.0/${{ matrix.rid }}/publish/**
+          ./src/${{ env.PROJECT_NAME }}/bin/${{ env.BUILD_CONFIGURATION }}/net${{ env.DOTNET_VERSION }}.0-windows10.0.26100.0/${{ matrix.rid }}/publish/**

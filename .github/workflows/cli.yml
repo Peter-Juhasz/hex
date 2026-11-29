@@ -1,8 +1,8 @@
-﻿name: CLI
+name: CLI
 
 env:
   PROJECT_NAME: 'HexEditor.Cli'
-  DOTNET_VERSION: '10'
+  DOTNET_VERSION: '11'
   BUILD_CONFIGURATION: 'Release'
 
 on:
