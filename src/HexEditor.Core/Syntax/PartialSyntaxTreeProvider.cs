@@ -2,11 +2,11 @@
 
 namespace HexEditor.Core.Syntax;
 
-public class PartialSyntaxTreeProvider(
+public sealed class PartialSyntaxTreeProvider(
 	IPartialSyntaxTreeFactory factory
-) : IPartialSyntaxTreeProvider
+) : IPartialSyntaxTreeProvider, IDisposable
 {
-	private CacheItem? _lastCacheItem = null;
+	private CacheItem? _lastCacheItem;
 	private readonly SemaphoreSlim _semaphore = new(1, 1);
 
 	public ValueTask<IPartialSyntaxTree?> GetSyntaxTreeAsync(SnapshotSpan span, CancellationToken cancellationToken)
@@ -60,5 +60,7 @@ public class PartialSyntaxTreeProvider(
 		}
 	}
 
-	private record class CacheItem(IBinarySnapshot Snapshot, IPartialSyntaxTree SyntaxTree);
+	public void Dispose() => _semaphore.Dispose();
+
+	private sealed record class CacheItem(IBinarySnapshot Snapshot, IPartialSyntaxTree SyntaxTree);
 }

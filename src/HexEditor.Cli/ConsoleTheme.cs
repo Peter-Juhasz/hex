@@ -2,7 +2,7 @@
 
 namespace HexEditor.ViewModel;
 
-internal record class ConsoleTheme(
+internal sealed record class ConsoleTheme(
 	IReadOnlyCollection<ValueFormattingRule> FormattingRules,
 	AddressMarginStyle? AddressMargin = null,
 	HexViewStyle? HexView = null,
@@ -15,7 +15,7 @@ internal record class ConsoleTheme(
 	int? RowGroupingSize = null
 );
 
-internal record class ValueFormattingRule(
+internal sealed record class ValueFormattingRule(
 	ConsoleStyle Style,
 	string? ClassificationType = null,
 	byte? MinimumValue = null,
@@ -100,13 +100,13 @@ internal enum BorderPattern
 	Full,
 }
 
-internal record class BorderStyle(
+internal sealed record class BorderStyle(
 	ConsoleColor? ForegroundColor = null,
 	ConsoleColor? BackgroundColor = null,
 	BorderPattern? Pattern = null
 ) : ConsoleStyle(ForegroundColor, BackgroundColor);
 
-internal record class AddressMarginStyle(
+internal sealed record class AddressMarginStyle(
 	ConsoleStyle? TextStyle = null,
 	FullBorderStyle? Border = null,
 	HorizontalSpacing? Padding = null,
@@ -117,7 +117,7 @@ internal record class AddressMarginStyle(
 	LetterCasing LetterCasing = LetterCasing.Upper
 );
 
-internal record class HexViewStyle(
+internal sealed record class HexViewStyle(
 	ConsoleStyle? TextStyle = null,
 	FullBorderStyle? Border = null,
 	HorizontalSpacing? Padding = null,
@@ -128,13 +128,13 @@ internal record class HexViewStyle(
     LetterCasing LetterCasing = LetterCasing.Upper
 );
 
-internal record class HexColumnHeaderStyle(
+internal sealed record class HexColumnHeaderStyle(
 	ConsoleStyle? Style = null,
 	bool Visible = true,
     LetterCasing LetterCasing = LetterCasing.Upper
 );
 
-internal record class AsciiViewStyle(
+internal sealed record class AsciiViewStyle(
 	ConsoleStyle? TextStyle = null,
 	FullBorderStyle? Border = null,
 	HorizontalSpacing? Padding = null,
@@ -144,30 +144,30 @@ internal record class AsciiViewStyle(
     AsciiColumnHeaderStyle? Header = null
 );
 
-internal record class AsciiColumnHeaderStyle(
+internal sealed record class AsciiColumnHeaderStyle(
     ConsoleStyle? Style = null,
     bool Visible = true,
     LetterCasing LetterCasing = LetterCasing.Upper
 );
 
-internal record class HorizontalSpacing(
+internal sealed record class HorizontalSpacing(
 	int Left = 0,
 	int Right = 0
 );
 
-internal record class Spacing(
+internal sealed record class Spacing(
 	int Left = 0,
 	int Right = 0,
 	int Top = 0,
 	int Bottom = 0
 );
 
-internal record class FullBorderStyle(
+internal sealed record class FullBorderStyle(
 	BorderStyle? Left = null,
 	BorderStyle? Right = null
 );
 
-internal record class ScrollbarStyle(
+internal sealed record class ScrollbarStyle(
 	ConsoleStyle? TrackStyle = null,
 	ConsoleStyle? ThumbStyle = null,
 	HorizontalSpacing? Margin = null
@@ -256,4 +256,4 @@ internal static class Themes
 	IgnoreReadOnlyFields = true,
 	IncludeFields = false
 )]
-internal partial class ConsoleThemeJsonSerializerContext : JsonSerializerContext { }
+internal sealed partial class ConsoleThemeJsonSerializerContext : JsonSerializerContext { }

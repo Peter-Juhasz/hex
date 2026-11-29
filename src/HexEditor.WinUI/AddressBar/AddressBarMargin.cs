@@ -11,6 +11,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using System;
+using System.Globalization;
 using Windows.UI;
 
 namespace HexEditor.WinUI.AddressBar;
@@ -66,7 +67,7 @@ internal sealed class AddressBarMargin : Canvas
 			{
 				var addressTextBlock = new TextBlock()
 				{
-					Text = row.Extent.Span.StartOffset.ToString("X8"),
+					Text = row.Extent.Span.StartOffset.ToString("X8", CultureInfo.InvariantCulture),
 					FontFamily = _theme.FontFamily,
 					FontSize = _theme.FontSize,
 					IsTextSelectionEnabled = false,

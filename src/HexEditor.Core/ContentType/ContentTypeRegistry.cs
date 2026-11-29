@@ -33,7 +33,7 @@ public class ContentTypeRegistry : IContentTypeRegistry
 		{
 			if (!set.Add(baseDefinition.Type))
 			{
-				throw new Exception($"Cyclic dependency detected in content type definitions involving type '{baseDefinition.Type}'.");
+				throw new InvalidOperationException($"Cyclic dependency detected in content type definitions involving type '{baseDefinition.Type}'.");
 			}
 
 			yield return baseDefinition;

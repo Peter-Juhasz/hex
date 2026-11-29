@@ -2,11 +2,11 @@
 
 namespace HexEditor.Core.Model;
 
-public class FullMemoryCachingBinaryBuffer(IBinaryDataSource inner) : IBinaryDataSource
+public sealed class FullMemoryCachingBinaryBuffer(IBinaryDataSource inner) : IBinaryDataSource
 {
 	public long Length => _buffer.Length;
 
-	private bool _hasLoaded = false;
+	private bool _hasLoaded;
 	private readonly byte[] _buffer = new byte[inner.Length];
 	private readonly SemaphoreSlim _semaphore = new(1, 1);
 

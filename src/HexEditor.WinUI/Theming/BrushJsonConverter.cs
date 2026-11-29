@@ -9,7 +9,7 @@ using Windows.UI;
 
 namespace HexEditor.WinUI.Theming;
 
-internal class BrushJsonConverter(ResourceDictionary? resources) : JsonConverter<Brush>
+internal sealed class BrushJsonConverter(ResourceDictionary? resources) : JsonConverter<Brush>
 {
 	public override Brush? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
 	{

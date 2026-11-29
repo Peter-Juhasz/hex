@@ -32,5 +32,5 @@ public sealed class FullCachingTagAggregator<TTag>(
 		return ImmutableCollectionsMarshal.AsImmutableArray(cacheItem.Tags.OverlapsWith(span));
 	}
 
-	private record class CacheItem(IBinarySnapshot Snapshot, TagSpan<TTag>[] Tags);
+	private sealed record class CacheItem(IBinarySnapshot Snapshot, TagSpan<TTag>[] Tags);
 }

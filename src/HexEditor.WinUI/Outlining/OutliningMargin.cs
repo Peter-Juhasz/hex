@@ -52,7 +52,7 @@ internal sealed class OutliningMargin : Canvas
 	private readonly IGraphicalHexView _view;
 
 	private readonly BackgroundTaskQueue _queue = new(default);
-	private readonly ITagAggregator<StructureTag> tagAggregator;
+	private readonly FullCachingTagAggregator<StructureTag> tagAggregator;
 
 	public event EventHandler<OutliningRegionSelectionRequestedEventArgs>? OutliningRegionSelectionRequested;
 	public event EventHandler<EventArgs>? OutliningRegionDismissRequested;
@@ -284,7 +284,7 @@ internal sealed class OutliningMargin : Canvas
 				{
 					// ignore
 				}
-				catch (Exception ex)
+				catch (Exception)
 				{
 					// TODO
 				}

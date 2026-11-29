@@ -37,7 +37,7 @@ public struct OverlappingChunkMemoryReader(long totalLength, int chunkLength, in
 		int stride = _buffer.Length - _overlapLength;
 		if (stride <= 0)
 		{
-			throw new ArgumentOutOfRangeException(nameof(overlapLength), "overlapLength must be < chunkLength to ensure forward progress.");
+			throw new InvalidOperationException("The overlap length must be less than the chunk length to ensure forward progress.");
 		}
 
 		long nextPos = _position + stride;

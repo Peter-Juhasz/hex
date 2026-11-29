@@ -9,7 +9,7 @@ using System;
 
 namespace HexEditor.WinUI.ContentView;
 
-internal class RowFormatter
+internal sealed class RowFormatter
 {
 	public record struct FormatContext(
 		IGraphicalHexView View,

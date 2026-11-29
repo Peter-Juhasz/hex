@@ -10,5 +10,9 @@ public interface IBinaryDataSource : IAsyncDisposable
 
 	long Length { get; }
 
-	ValueTask IAsyncDisposable.DisposeAsync() => ValueTask.CompletedTask;
+	ValueTask IAsyncDisposable.DisposeAsync()
+	{
+		GC.SuppressFinalize(this);
+		return ValueTask.CompletedTask;
+	}
 }

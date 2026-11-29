@@ -12,8 +12,10 @@ public interface ISelection
 
 	event EventHandler<SelectionChangedEventArgs>? SelectionChanged;
 
+#pragma warning disable CA1716 // the library is for C#, where Select is no keyword
 	void Select(SnapshotPoint anchorPoint, SnapshotPoint activePoint);
 	void Select(SnapshotSpan span, bool isReversed = false);
+#pragma warning restore CA1716
 
 	void MoveActivePointToPreviousByte();
 	void MoveActivePointToNextByte();
@@ -30,7 +32,7 @@ public interface ISelection
 	void MoveActivePointToPreviousColumnGroup();
 	void MoveActivePointToNextColumnGroup();
 
-	void SelectTo(SnapshotPoint anchorPoint);
+	void SelectTo(SnapshotPoint activePoint);
 
 	void SelectAll();
 

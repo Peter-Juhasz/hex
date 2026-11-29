@@ -37,5 +37,5 @@ public sealed class LastCallWithEditorStateCachingTagAggregator<TTag>(
 	}
 
 
-	private record class CacheItem(SnapshotSpan Span, SnapshotPoint Caret, ImmutableArray<TagSpan<TTag>> Tags);
+	private sealed record class CacheItem(SnapshotSpan Span, SnapshotPoint Caret, ImmutableArray<TagSpan<TTag>> Tags);
 }

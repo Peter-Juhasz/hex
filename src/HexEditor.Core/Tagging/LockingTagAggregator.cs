@@ -6,7 +6,7 @@ namespace HexEditor.Core.Tagging;
 public sealed class LockingTagAggregator<TTag>(
 	ITagAggregator<TTag> inner
 )
-	: ITagAggregator<TTag> where TTag : ITag
+	: ITagAggregator<TTag>, IDisposable where TTag : ITag
 {
 	private readonly SemaphoreSlim _semaphore = new(1, 1);
 
@@ -22,4 +22,6 @@ public sealed class LockingTagAggregator<TTag>(
 			_semaphore.Release();
 		}
 	}
+
+	public void Dispose() => _semaphore.Dispose();
 }

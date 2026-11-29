@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace HexEditor.WinUI.Theming;
 
-internal class FontFamilyJsonConverter : JsonConverter<FontFamily>
+internal sealed class FontFamilyJsonConverter : JsonConverter<FontFamily>
 {
 	public override FontFamily? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
 	{

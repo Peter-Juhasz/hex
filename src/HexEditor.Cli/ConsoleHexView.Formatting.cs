@@ -6,9 +6,9 @@ using System.Collections.Immutable;
 
 namespace HexEditor.ViewModel;
 
-internal partial class ConsoleHexView
+internal sealed partial class ConsoleHexView
 {
-	private ImmutableArray<ConsoleFormattedTextRun> Format(FormatContext context)
+	private static ImmutableArray<ConsoleFormattedTextRun> Format(FormatContext context)
 	{
 		var span = context.Span.Span;
 		if (span.Length == 0)

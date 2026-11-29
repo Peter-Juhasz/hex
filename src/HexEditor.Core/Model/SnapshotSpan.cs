@@ -95,7 +95,9 @@ public static partial class Extensions
 		{
 			if (span.Span.Length > int.MaxValue)
 			{
+#pragma warning disable CA2208 // the receiver of the extension is the argument, which the analyzer does not see as a parameter
 				throw new ArgumentOutOfRangeException(nameof(span), "Span length exceeds maximum supported size.");
+#pragma warning restore CA2208
 			}
 
 			if (destination.Length < span.Span.Length)

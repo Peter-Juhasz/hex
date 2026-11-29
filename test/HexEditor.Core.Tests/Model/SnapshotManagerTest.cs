@@ -6,7 +6,7 @@ namespace HexEditor.Model.Tests;
 [TestClass]
 public sealed class SnapshotManagerTest
 {
-    private class ByteArrayDataSource(byte[] data) : IBinaryDataSource
+    private sealed class ByteArrayDataSource(byte[] data) : IBinaryDataSource
     {
         public long Length => data.Length;
 
@@ -32,6 +32,6 @@ public sealed class SnapshotManagerTest
         byte[] buffer = new byte[3];
         await manager.CurrentSnapshot.CopyToAsync(0, buffer, CancellationToken.None);
 
-        CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, buffer);
+        Assert.AreSequenceEqual(new byte[] { 1, 2, 3 }, buffer);
     }
 }

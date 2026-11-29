@@ -2,8 +2,8 @@
 
 public sealed class CancellationSeries(CancellationToken cancellationToken) : IDisposable
 {
-	private CancellationTokenSource? _cts = null;
-	private volatile bool _disposed = false;
+	private CancellationTokenSource? _cts;
+	private volatile bool _disposed;
 
 	public CancellationToken GetNext(TimeSpan? timeout = null)
 	{

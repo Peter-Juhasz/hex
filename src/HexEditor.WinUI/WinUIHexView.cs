@@ -26,6 +26,7 @@ public class WinUIHexView : IGraphicalHexView
 	public WinUIHexView(IBinarySnapshot snapshot, VisualTheme theme, ITaggerProvider taggerProvider, IContentTypeRegistry contentTypeRegistry)
 	{
 		this.snapshot = snapshot;
+		SnapshotManager = new SnapshotManager(snapshot.Source);
 		ScrollableHeight = theme.RowHeight;
 		_theme = theme;
 		Columns = _theme.Columns ?? 16;
@@ -42,9 +43,9 @@ public class WinUIHexView : IGraphicalHexView
 		ScrollableHeight = TotalRowCount * _theme.RowHeight;
 	}
 
-	private readonly ITagAggregator<ClassificationTag> _classificationTagAggregator;
-	private readonly ITagAggregator<UrlTag> _urlTagAggregator;
-	private readonly ITagAggregator<UnnecessaryTag> _unnecessaryTagAggregator;
+	private readonly SequentialTagAggregator<ClassificationTag> _classificationTagAggregator;
+	private readonly SequentialTagAggregator<UrlTag> _urlTagAggregator;
+	private readonly SequentialTagAggregator<UnnecessaryTag> _unnecessaryTagAggregator;
 
 	private ImmutableArray<IHexViewRow> _visibleRows = [];
 
@@ -57,7 +58,10 @@ public class WinUIHexView : IGraphicalHexView
 
 	public event EventHandler<VisibleRowsChangedEventArgs>? VisibleRowsChanged;
 
+	// the height is set once, when the view is created, so it is never raised yet
+#pragma warning disable CS0067 // The event is never used
 	public event EventHandler<HeightChangedEventArgs>? ScrollableHeightChanged;
+#pragma warning restore CS0067
 
 	private VisualTheme _theme;
 	private readonly IBinarySnapshot snapshot;

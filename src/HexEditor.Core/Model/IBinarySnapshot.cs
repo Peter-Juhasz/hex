@@ -27,10 +27,10 @@ public static partial class Extensions
 
 		public SnapshotSpan Slice(long offset, long length)
 		{
-			if (offset < 0 || length < 0 || offset + length > snapshot.Length)
-			{
-				throw new ArgumentOutOfRangeException();
-			}
+			ArgumentOutOfRangeException.ThrowIfNegative(offset);
+			ArgumentOutOfRangeException.ThrowIfGreaterThan(offset, snapshot.Length);
+			ArgumentOutOfRangeException.ThrowIfNegative(length);
+			ArgumentOutOfRangeException.ThrowIfGreaterThan(length, snapshot.Length - offset);
 
 			return new SnapshotSpan(snapshot, new LongSpan(offset, length));
 		}

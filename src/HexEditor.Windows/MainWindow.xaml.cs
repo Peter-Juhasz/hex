@@ -53,7 +53,7 @@ public sealed partial class MainWindow : Window
 		}
 	}
 
-	private async Task CreateEditorAsync(string filePath, IBinarySnapshot snapshot)
+	private async Task CreateEditorAsync(string filePath, BinaryDataSourceSnapshot snapshot)
 	{
 		if (_editor != null)
 		{

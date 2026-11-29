@@ -1,6 +1,6 @@
 ﻿namespace HexEditor.Core.Model;
 
-public class StreamBinaryDataSource(Stream stream) : IBinaryDataSource
+public sealed class StreamBinaryDataSource(Stream stream) : IBinaryDataSource
 {
 	public long Length { get; } = stream.Length;
 

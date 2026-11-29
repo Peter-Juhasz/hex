@@ -6,7 +6,7 @@ using System.Collections.Immutable;
 
 namespace HexEditor.ViewModel;
 
-internal partial class ConsoleHexView : IConsoleHexView
+internal sealed partial class ConsoleHexView : IConsoleHexView
 {
     public ConsoleHexView(IBinarySnapshot viewBuffer)
     {
@@ -43,7 +43,7 @@ internal partial class ConsoleHexView : IConsoleHexView
 
 	public long ScrollableHeight => TotalRowCount * RowHeight;
 
-	private readonly ITagAggregator<ClassificationTag> _classificationAggregator;
+	private readonly EmptyTagAggregator<ClassificationTag> _classificationAggregator;
 
 	public async Task<IConsoleHexViewRow?> TryGetRow(long index, CancellationToken cancellationToken)
 	{
@@ -87,7 +87,7 @@ internal partial class ConsoleHexView : IConsoleHexView
 
 	public long TotalRowCount => _totalRowCount;
 
-    private long _rowIndex = 0;
+    private long _rowIndex;
     private readonly IBinarySnapshot _viewBuffer;
 
     public long FirstVisibleRowIndex => _rowIndex;

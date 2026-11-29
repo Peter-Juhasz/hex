@@ -35,5 +35,5 @@ public sealed class LastCallCachingTagAggregator<TTag>(
 		return tags;
 	}
 
-	private record class CacheItem(SnapshotSpan Span, ImmutableArray<TagSpan<TTag>> Tags);
+	private sealed record class CacheItem(SnapshotSpan Span, ImmutableArray<TagSpan<TTag>> Tags);
 }

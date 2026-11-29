@@ -2,7 +2,7 @@
 
 namespace HexEditor.Core.Model;
 
-public class SafeFileHandleBinaryDataSource(SafeFileHandle handle) : IBinaryDataSource
+public sealed class SafeFileHandleBinaryDataSource(SafeFileHandle handle) : IBinaryDataSource
 {
 	public long Length { get; } = RandomAccess.GetLength(handle);
 

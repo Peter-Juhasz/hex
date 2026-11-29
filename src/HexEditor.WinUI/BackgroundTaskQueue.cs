@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace HexEditor.WinUI;
 
+// the queue lives as long as the control which owns it, and controls are not disposed
+#pragma warning disable CA1001 // Types that own disposable fields should be disposable
 internal sealed class BackgroundTaskQueue
+#pragma warning restore CA1001
 {
 	public BackgroundTaskQueue(CancellationToken cancellationToken)
 	{
@@ -50,11 +53,11 @@ internal sealed class BackgroundTaskQueue
 			{
 				// ignore
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
-                // TODO
-            }
-        }
+				// TODO
+			}
+		}
 	}
 
 	private record struct WorkItem(Func<CancellationToken, Task> Factory, CancellationToken CancellationToken);

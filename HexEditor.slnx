@@ -1,4 +1,9 @@
 <Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+    <Platform Name="ARM64" />
+  </Configurations>
   <Folder Name="/Tests/">
     <Project Path="test/HexEditor.Core.Tests/HexEditor.Core.Tests.csproj" Id="2767c24a-e54b-4855-9dcb-b9ff15018c98" />
   </Folder>

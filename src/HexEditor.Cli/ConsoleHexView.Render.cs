@@ -575,7 +575,7 @@ internal partial class ConsoleHexView
 				BorderPattern.Solid => '|',
 				BorderPattern.Double => '║',
 				BorderPattern.Full => '█',
-				_ => throw new ArgumentOutOfRangeException()
+				_ => throw new ArgumentOutOfRangeException(nameof(style), style.Pattern, "Unknown border pattern.")
 			});
 		}
 	}

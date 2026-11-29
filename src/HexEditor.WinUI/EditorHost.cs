@@ -328,7 +328,7 @@ public partial class EditorHost : ContentControl
 
 	[MemberNotNull(nameof(_caretPositionTextBlock))]
 	[MemberNotNull(nameof(_contentTypeTextBlock))]
-	private FrameworkElement CreateStatusBar(ContentTypeDefinition? contentType)
+	private Grid CreateStatusBar(ContentTypeDefinition? contentType)
 	{
 		var statusBarGrid = new Grid()
 		{
@@ -468,7 +468,7 @@ public partial class EditorHost : ContentControl
 
 internal static partial class Extensions
 {
-	private static double _rasterizationScale = 0d;
+	private static double _rasterizationScale;
 
 	extension(XamlRoot? root)
 	{

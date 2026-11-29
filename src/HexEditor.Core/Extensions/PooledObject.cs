@@ -8,7 +8,9 @@ public struct PooledObject<T> : IDisposable
 	private readonly ObjectPool<T> _pool;
 	private T? _object;
 
+#pragma warning disable CA1720 // it is the pooled object itself
 	public readonly T Object => _object!;
+#pragma warning restore CA1720
 
 	public PooledObject(ObjectPool<T> pool)
 		: this()
