@@ -286,4 +286,47 @@ public readonly record struct MidiEventNode(
 			_ => throw new NotImplementedException($"MIDI event parameter {status} count not implemented."),
 		};
 	}
+
+	public static string? GetEventName(byte status) => status switch
+	{ 
+		0x00 => "Sequence Number",
+		0x01 => "Text Event",
+		0x02 => "Copyright Notice",
+		0x03 => "Sequence/Track Name",
+		0x04 => "Instrument Name",
+		0x05 => "Lyric",
+		0x06 => "Marker",
+		0x07 => "Cue Point",
+		0x20 => "Channel Prefix",
+		0x2F => "End of Track",
+
+		0x51 => "Set Tempo",
+		0x54 => "SMTPE Offset",
+		0x58 => "Time Signature",
+		0x59 => "Key Signature",
+
+		0x7F => "Sequencer-Specific Meta-event",
+
+		>= 0x80 and < 0x90 => "Note Off",
+		>= 0x90 and < 0xA0 => "Note On",
+		>= 0xA0 and < 0xB0 => "Polyphonic Key Pressure",
+		>= 0xB0 and < 0xC0 => "Control Change",
+		>= 0xC0 and < 0xD0 => "Program Change",
+		>= 0xD0 and < 0xE0 => "Channel Pressure",
+		>= 0xE0 and < 0xF0 => "Pitch Bend",
+
+		0xF0 => "System Exclusive",
+		0xF1 => "Time Code Quarter Frame",
+		0xF2 => "Song Position Pointer",
+		0xF3 => "Song Select",
+		0xF6 => "Tune Request",
+		0xF7 => "End of Exclusive",
+		0xF8 => "Timing Clock",
+		0xFA => "Start",
+		0xFB => "Continue",
+		0xFC => "Stop",
+		0xFE => "Active Sensing",
+
+		_ => null
+	};
 }

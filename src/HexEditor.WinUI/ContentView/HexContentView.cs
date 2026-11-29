@@ -275,13 +275,13 @@ internal sealed class HexContentView : Canvas
 			style.Setters.Add(new Setter(FlyoutPresenter.BackgroundProperty, new SolidColorBrush(Color.FromArgb(255, 249, 249, 249))));
 			_quickInfoFlyout.FlyoutPresenterStyle = style;
 			var repeater = new ItemsRepeater();
-			repeater.ItemsSource = tags.Select(t => (t.Tag as TextQuickInfoTag)?.Text).ToArray();
 			_quickInfoFlyout.Content = repeater;
 		}
+		((ItemsRepeater)_quickInfoFlyout.Content).ItemsSource = tags.Select(t => (t.Tag as TextQuickInfoTag)?.Text).ToArray();
 
 		_quickInfoFlyout.ShowAt(this, new FlyoutShowOptions()
 		{
-			Position = _view.Viewport.TranslateFromVisualToViewport(new Vector2(minX, maxY)).ToPoint(),
+			Position = new Vector2(minX, maxY).ToPoint(),
 			ShowMode = FlyoutShowMode.Transient,
 			Placement = FlyoutPlacementMode.BottomEdgeAlignedLeft,
 		});

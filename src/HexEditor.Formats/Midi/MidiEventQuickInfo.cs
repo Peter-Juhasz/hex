@@ -29,9 +29,9 @@ public sealed class MidiEventQuickInfo(
 			goto NoResults;
 		}
 
-		var buffer = new byte[eventSpan.Length];
-		await eventSpan.CopyToAsync(buffer, cancellationToken).ConfigureAwait(false);
-		if (!MidiParser.TryReadVariableLengthQuantity(buffer, out _, out var deltaTimeLength))
+		var eventBuffer = new byte[eventSpan.Length];
+		await eventSpan.CopyToAsync(eventBuffer, cancellationToken).ConfigureAwait(false);
+		if (!MidiParser.TryReadVariableLengthQuantity(eventBuffer, out _, out var deltaTimeLength))
 		{
 			goto NoResults;
 		}
@@ -39,7 +39,7 @@ public sealed class MidiEventQuickInfo(
 		// check if trigger point is inside status
 		var statusSpan = SnapshotSpan.Create(
 			eventSpan.Start + deltaTimeLength,
-			buffer[deltaTimeLength] switch
+			eventBuffer[deltaTimeLength] switch
 			{
 				0xFF => 2, // meta event
 				_ => 1 // midi event
@@ -50,16 +50,16 @@ public sealed class MidiEventQuickInfo(
 			goto NoResults;
 		}
 
-		int currentStatus = buffer[deltaTimeLength];
+		int currentStatus = eventBuffer[deltaTimeLength];
 		if (MidiEventNode.IsMetaEvent((byte)currentStatus))
 		{
-			currentStatus = 0xFF00 + buffer[deltaTimeLength + 1];
+			currentStatus = 0xFF00 + eventBuffer[deltaTimeLength + 1];
 		}
 
 		return [new(statusSpan, new TextQuickInfoTag(String.Join(Environment.NewLine,
 		[
 			currentStatus.ToString(currentStatus >= 0xFF ? "X4" : "X2"),
-			"MIDI Event"
+			"MIDI Event: " + MidiEventNode.GetEventName((byte)currentStatus)
 		])))];
 
 	NoResults:
